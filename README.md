@@ -1,5 +1,5 @@
 # shrmp
-## shrub's music player
+**shrub's music player**
 
 ## usage
 

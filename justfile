@@ -2,10 +2,11 @@ build:
     gcc -Wall ./src/*.c ./src/include/*.c \
         -L./src/lib \
         -lminiaudio -ldl -lpthread -lm \
-        -o shrmp
+        -lncurses \
+        -o ./out/shrmp
 
 run:
-    ./shrmp
+    ./out/shrmp
 
 [default]
 test: build run

@@ -1,11 +1,13 @@
 #include "include/miniaudio.h"
 #include <unistd.h>
+#include <ncurses.h>
 #include <stdio.h>
+#include <stdlib.h>
 
-int main() {
-    printf("\033[?25l");
-    printf("\033[?1049h");
-    printf("\n  // shrmp\n\n");
+int main(int argc, char** argv) {
+    initscr();
+    raw();
+    noecho();
 
     ma_engine engine;
     ma_result result = ma_engine_init(NULL, &engine);
@@ -13,11 +15,11 @@ int main() {
         return result;
     }
 
-    ma_engine_play_sound(&engine, "~/Documents/fever/music/AFTER.wav", NULL);
-    sleep(5);
+    ma_engine_play_sound(&engine, "./out/shrimp.flac", NULL);
 
-    printf("\033[?1049l");
-    printf("\033[?25h");
+    refresh();
+    getch();
+    endwin();
 
     return 0;
 }
