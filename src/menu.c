@@ -1,5 +1,6 @@
 #include "menu.h"
 #include "audio.h"
+#include "queue.h"
 #include <ncurses.h>
 #include <unistd.h>
 #include <stdlib.h>
@@ -7,7 +8,7 @@
 #include <ctype.h>
 
 const char* SHRIMP = ">-;;E>";
-const int BUFFER_SIZE = 50;
+const int BUFFER_SIZE = 64;
 
 void shrimp() {
     attron(COLOR_PAIR(1) | A_BOLD);
@@ -15,7 +16,7 @@ void shrimp() {
     attroff(COLOR_PAIR(1) | A_BOLD);
 }
 
-int shr_input(char* input, char code, int any_ch) {
+int shr_input(char* input, char code) {
     mvaddch(1, 3 + strlen(SHRIMP) - 1, code);
     curs_set(1);
 
@@ -35,7 +36,7 @@ int shr_input(char* input, char code, int any_ch) {
             input[i] = 0;
             mvaddstr(1, 3 + strlen(SHRIMP), input);
             clrtoeol();
-        } else if (any_ch || isalpha(ch)) {
+        } else {
             addch(ch);
             input[i] = ch;
             i++;
@@ -90,16 +91,20 @@ void mn_loop() {
 
         if (ch == '/') {
             char search[BUFFER_SIZE];
-            int process_search = shr_input((char*)&search, '/', 1);
+            int process_search = shr_input((char*)&search, '/');
         } else if (ch == ':') {
             char command[BUFFER_SIZE];
-            int process_command = shr_input((char*)&command, ':', 0);
+            int process_command = shr_input((char*)&command, ':');
 
             if (process_command) {
                 if (strcmp(command, "q") == 0 || strcmp(command, "quit") == 0) {
                     cont = 0;
                 } else if (strcmp(command, "replay") == 0) {
                     au_test();
+                } else if (command[0] == 'l' && command[1] == ' ') {
+                    Path path;
+                    strcpy(path, command + 2);  // why?
+                    qu_load(path);
                 } else {
                     mvaddch(1, 1, '?');
                     getch();
