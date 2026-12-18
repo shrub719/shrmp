@@ -6,6 +6,11 @@
 #include <string.h>
 
 const char* SHRIMP = ">-;;E>";
+const int CMD_BUFFER_SIZE = 50;
+
+void sound_test(ma_engine* engine) {
+    ma_engine_play_sound(engine, "./out/shrimp.flac", NULL);
+}
 
 int main(int argc, char** argv) {
     initscr();
@@ -16,8 +21,8 @@ int main(int argc, char** argv) {
 
     mvaddstr(1, 3, SHRIMP);
 
-    char* title = "I Want You To Know That I'm Awake / I Hope That You're Asleep";
-    char* artist = "Car Seat Headrest";
+    char* title = "ebichahan shrimp (quaver edit)";
+    char* artist = "jamie paige ft. Holly Earl, Rachel Lake";
 
     int artist_x = 19 + strlen(title) - strlen(artist);
     mvprintw(3, 5, "now playing:");
@@ -30,11 +35,10 @@ int main(int argc, char** argv) {
         return result;
     }
 
-    ma_engine_play_sound(&engine, "./out/shrimp.flac", NULL);
+    sound_test(&engine);
 
     refresh();
     
-    char command[50];
     int cont = 1;
     char ch;
     while (cont) {
@@ -42,12 +46,38 @@ int main(int argc, char** argv) {
 
         if (ch == ':') {
             mvaddch(1, 3 + strlen(SHRIMP) - 1, ':');
-            echo();
-            getstr(command);
-            noecho();
-            
-            if (strcmp(command, "q") == 0) {
-                cont = 0;
+
+            char command[CMD_BUFFER_SIZE];
+            int process_command = 0;
+            int i = 0;
+            while (i < CMD_BUFFER_SIZE - 1) {
+                ch = getch();
+                if (ch == '\n') {
+                    process_command = 1;
+                    break;
+                }  else if (ch == '\e') {
+                    break;
+                } else if (ch == KEY_BACKSPACE || ch == KEY_DC || ch == 127) {
+                    command[i] = 0;
+                    if (i > 0) i--;
+                    command[i] = 0;
+                    mvaddstr(1, 3 + strlen(SHRIMP), command);
+                    clrtoeol();
+                } else {
+                    addch(ch);
+                    command[i] = ch;
+                    i++;
+                }
+            }
+            command[i] = 0;
+
+            if (process_command) {
+                if (strcmp(command, "q") == 0 || strcmp(command, "quit") == 0) {
+                    cont = 0;
+                }
+                if (strcmp(command, "replay") == 0) {
+                    sound_test(&engine);    
+                }
             }
 
             mvaddch(1, 3 + strlen(SHRIMP) - 1, '>');
