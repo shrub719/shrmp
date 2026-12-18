@@ -115,6 +115,10 @@ void mn_loop() {
             mvaddch(1, 1, 'q');
             while (getch() != 'q');
             mvaddch(1, 1, ' '); 
+        } else if (ch == 'l') {
+            mvaddch(1, 1, 'l');
+            while (getch() != 'l');
+            mvaddch(1, 1, ' '); 
         }
     }
 }
