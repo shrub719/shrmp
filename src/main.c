@@ -1,4 +1,4 @@
-#include "include/miniaudio.h"
+#include "audio.h"
 #include <unistd.h>
 #include <ncurses.h>
 #include <stdio.h>
@@ -8,10 +8,6 @@
 
 const char* SHRIMP = ">-;;E>";
 const int BUFFER_SIZE = 50;
-
-void sound_test(ma_engine* engine) {
-    ma_engine_play_sound(engine, "./out/shrimp.flac", NULL);
-}
 
 void shrimp() {
     attron(COLOR_PAIR(1) | A_BOLD);
@@ -69,6 +65,10 @@ int main(int argc, char** argv) {
 
     shrimp();
 
+    AuEngine au_engine;
+    au_init(&au_engine);
+    au_test(&au_engine);
+
     char* title = "ebichahan shrimp (quaver edit)";
     char* artist = "jamie paige ft. Holly Earl, Rachel Lake";
 
@@ -79,14 +79,6 @@ int main(int argc, char** argv) {
     mvaddstr(3, 19, title);
     attroff(A_BOLD);
     mvaddstr(4, artist_x, artist);
-
-    ma_engine engine;
-    ma_result result = ma_engine_init(NULL, &engine);
-    if (result != MA_SUCCESS) {
-        return result;
-    }
-
-    sound_test(&engine);
 
     refresh();
     // ?!??!
@@ -107,7 +99,7 @@ int main(int argc, char** argv) {
                 if (strcmp(command, "q") == 0 || strcmp(command, "quit") == 0) {
                     cont = 0;
                 } else if (strcmp(command, "replay") == 0) {
-                    sound_test(&engine);    
+                    au_test(&au_engine);
                 } else {
                     mvaddch(1, 1, '?');
                     getch();
