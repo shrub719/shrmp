@@ -4,12 +4,19 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <ctype.h>
 
 const char* SHRIMP = ">-;;E>";
 const int CMD_BUFFER_SIZE = 50;
 
 void sound_test(ma_engine* engine) {
     ma_engine_play_sound(engine, "./out/shrimp.flac", NULL);
+}
+
+void shrimp() {
+    attron(COLOR_PAIR(1) | A_BOLD);
+    mvaddstr(1, 3, SHRIMP);
+    attroff(COLOR_PAIR(1) | A_BOLD);
 }
 
 int main(int argc, char** argv) {
@@ -19,7 +26,12 @@ int main(int argc, char** argv) {
     noecho();
     curs_set(0);
 
-    mvaddstr(1, 3, SHRIMP);
+    start_color();
+    init_color(COLOR_RED, 1000, 1000, 0);
+    init_color(COLOR_BLACK, 0, 0, 0);
+    init_pair(1, COLOR_RED, COLOR_BLACK);
+
+    shrimp();
 
     char* title = "ebichahan shrimp (quaver edit)";
     char* artist = "jamie paige ft. Holly Earl, Rachel Lake";
@@ -63,7 +75,7 @@ int main(int argc, char** argv) {
                     command[i] = 0;
                     mvaddstr(1, 3 + strlen(SHRIMP), command);
                     clrtoeol();
-                } else {
+                } else if (isalpha(ch)) {
                     addch(ch);
                     command[i] = ch;
                     i++;
@@ -80,7 +92,8 @@ int main(int argc, char** argv) {
                 }
             }
 
-            mvaddch(1, 3 + strlen(SHRIMP) - 1, '>');
+            // mvaddch(1, 3 + strlen(SHRIMP) - 1, '>');
+            shrimp();
             clrtoeol();
         }
     }
