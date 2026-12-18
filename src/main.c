@@ -37,8 +37,11 @@ int main(int argc, char** argv) {
     char* artist = "jamie paige ft. Holly Earl, Rachel Lake";
 
     int artist_x = 19 + strlen(title) - strlen(artist);
+    if (artist_x < 0) artist_x = 0;
     mvprintw(3, 5, "now playing:");
+    attron(A_BOLD);
     mvaddstr(3, 19, title);
+    attroff(A_BOLD);
     mvaddstr(4, artist_x, artist);
 
     ma_engine engine;
@@ -50,11 +53,12 @@ int main(int argc, char** argv) {
     sound_test(&engine);
 
     refresh();
+    // ?!??!
     
     int cont = 1;
     char ch;
     while (cont) {
-        while ((ch = getch()) != ':') { }
+        ch = getch();
 
         if (ch == ':') {
             mvaddch(1, 3 + strlen(SHRIMP) - 1, ':');
