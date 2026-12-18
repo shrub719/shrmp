@@ -7,7 +7,7 @@
 #include <ctype.h>
 
 const char* SHRIMP = ">-;;E>";
-const int CMD_BUFFER_SIZE = 50;
+const int BUFFER_SIZE = 50;
 
 void sound_test(ma_engine* engine) {
     ma_engine_play_sound(engine, "./out/shrimp.flac", NULL);
@@ -17,6 +17,42 @@ void shrimp() {
     attron(COLOR_PAIR(1) | A_BOLD);
     mvaddstr(1, 3, SHRIMP);
     attroff(COLOR_PAIR(1) | A_BOLD);
+}
+
+int shr_input(char* input, char code, int any_ch) {
+    mvaddch(1, 3 + strlen(SHRIMP) - 1, code);
+    curs_set(1);
+
+    int process_input = 0;
+    int i = 0;
+    char ch;
+    while (i < BUFFER_SIZE - 1) {
+        ch = getch();
+        if (ch == '\n') {
+            process_input = 1;
+            break;
+        }  else if (ch == '\e') {
+            break;
+        } else if (ch == KEY_BACKSPACE || ch == KEY_DC || ch == 127) {
+            input[i] = 0;
+            if (i > 0) i--;
+            input[i] = 0;
+            mvaddstr(1, 3 + strlen(SHRIMP), input);
+            clrtoeol();
+        } else if (any_ch || isalpha(ch)) {
+            addch(ch);
+            input[i] = ch;
+            i++;
+        }
+    }
+    input[i] = 0;
+
+    // mvaddch(1, 3 + strlen(SHRIMP) - 1, '>');
+    curs_set(0);
+    shrimp();
+    clrtoeol();
+
+    return process_input;
 }
 
 int main(int argc, char** argv) {
@@ -60,45 +96,28 @@ int main(int argc, char** argv) {
     while (cont) {
         ch = getch();
 
-        if (ch == ':') {
-            mvaddch(1, 3 + strlen(SHRIMP) - 1, ':');
-
-            char command[CMD_BUFFER_SIZE];
-            int process_command = 0;
-            int i = 0;
-            while (i < CMD_BUFFER_SIZE - 1) {
-                ch = getch();
-                if (ch == '\n') {
-                    process_command = 1;
-                    break;
-                }  else if (ch == '\e') {
-                    break;
-                } else if (ch == KEY_BACKSPACE || ch == KEY_DC || ch == 127) {
-                    command[i] = 0;
-                    if (i > 0) i--;
-                    command[i] = 0;
-                    mvaddstr(1, 3 + strlen(SHRIMP), command);
-                    clrtoeol();
-                } else if (isalpha(ch)) {
-                    addch(ch);
-                    command[i] = ch;
-                    i++;
-                }
-            }
-            command[i] = 0;
+        if (ch == '/') {
+            char search[BUFFER_SIZE];
+            int process_search = shr_input((char*)&search, '/', 1);
+        } else if (ch == ':') {
+            char command[BUFFER_SIZE];
+            int process_command = shr_input((char*)&command, ':', 0);
 
             if (process_command) {
                 if (strcmp(command, "q") == 0 || strcmp(command, "quit") == 0) {
                     cont = 0;
-                }
-                if (strcmp(command, "replay") == 0) {
+                } else if (strcmp(command, "replay") == 0) {
                     sound_test(&engine);    
+                } else {
+                    mvaddch(1, 1, '?');
+                    getch();
+                    mvaddch(1, 1, ' '); 
                 }
             }
-
-            // mvaddch(1, 3 + strlen(SHRIMP) - 1, '>');
-            shrimp();
-            clrtoeol();
+        } else if (ch == 'q') {
+            mvaddch(1, 1, 'q');
+            while (getch() != 'q');
+            mvaddch(1, 1, ' '); 
         }
     }
 
