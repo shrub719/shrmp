@@ -1,20 +1,25 @@
 #pragma once
 
-typedef char Path[256];
-
 typedef struct {
-    char title[64];
-    char artist[64];
+    char* title;
+    char* artist;
+    char* album;
 } TrackData;
 
 typedef struct {
-    Path path;
+    char* path;
     TrackData data;
 } Track;
 
-// shouldn't be stack
-typedef Track Index[256];
-typedef Track* Queue[256];
+typedef struct {
+    char* path;
+    char* name;
+
+    
+} IndexNode;
+
+typedef IndexNode Index;
+typedef Track** Queue;
 
 void qu_load(char* path);
 

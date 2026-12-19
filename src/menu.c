@@ -60,8 +60,8 @@ void mn_init() {
     curs_set(0);
 
     start_color();
-    init_color(COLOR_RED, 1000, 1000, 0);
-    init_color(COLOR_BLACK, 0, 0, 0);
+    init_color(COLOR_RED, 1000, 100, 100);
+    init_color(COLOR_BLACK, 100, 100, 100);
     init_pair(1, COLOR_RED, COLOR_BLACK);
 
     shrimp();
@@ -102,7 +102,7 @@ void mn_loop() {
                 } else if (strcmp(command, "replay") == 0) {
                     au_test();
                 } else if (command[0] == 'l' && command[1] == ' ') {
-                    Path path;
+                    char* path;
                     strcpy(path, command + 2);  // why?
                     qu_load(path);
                 } else {
