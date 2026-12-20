@@ -20,13 +20,13 @@ int shr_input(char* input, char code) {
     mvaddch(1, 3 + strlen(SHRIMP) - 1, code);
     curs_set(1);
 
-    int process_input = 0;
+    int processInput = 0;
     int i = 0;
     char ch;
     while (i < BUFFER_SIZE - 1) {
         ch = getch();
         if (ch == '\n') {
-            process_input = 1;
+            processInput = 1;
             break;
         }  else if (ch == '\e') {
             break;
@@ -49,7 +49,7 @@ int shr_input(char* input, char code) {
     shrimp();
     clrtoeol();
 
-    return process_input;
+    return processInput;
 }
 
 void mn_init() {
@@ -72,14 +72,14 @@ void mn_display() {
     char* artist = "jamie paige";
     char* album = "peak divide - UNBEATABLE OST";
 
-    int artist_x = 19 + strlen(title) - strlen(artist);
-    if (artist_x < 0) artist_x = 0;
-    int album_x = 19 + strlen(title) - strlen(album);
-    if (album_x < 0) album_x = 0;
+    int artistx = 19 + strlen(title) - strlen(artist);
+    if (artistx < 0) artistx = 0;
+    int albumx = 19 + strlen(title) - strlen(album);
+    if (albumx < 0) albumx = 0;
 
     mvprintw(3, 5, "now playing:");
     attron(A_BOLD); mvaddstr(3, 19, title); attroff(A_BOLD);
-    mvaddstr(4, artist_x, artist);
+    mvaddstr(4, artistx, artist);
     attron(A_DIM); mvaddstr(6, 19, album); attroff(A_DIM);
 
     refresh();
@@ -94,12 +94,12 @@ void mn_loop() {
 
         if (ch == '/') {
             char search[BUFFER_SIZE];
-            int process_search = shr_input((char*)&search, '/');
+            int processSearch = shr_input((char*)&search, '/');
         } else if (ch == ':') {
             char command[BUFFER_SIZE];
-            int process_command = shr_input((char*)&command, ':');
+            int processCommand = shr_input((char*)&command, ':');
 
-            if (process_command) {
+            if (processCommand) {
                 if (strcmp(command, "q") == 0 || strcmp(command, "quit") == 0) {
                     cont = 0;
                 } else if (strcmp(command, "replay") == 0) {
