@@ -96,6 +96,14 @@ void qu_unload(IndexNode* index) {
 
 // IndexNode* qu_load?
 void qu_load(char* path) {
+    if (path[0] == '~') {
+        char expanded_path[256];
+        char* home;
+        home = getenv("HOME");
+        snprintf(expanded_path, 256, "%s/%s", home, path + 1);
+        path = expanded_path;
+    }
+
     IndexNode* index = scan_dir(path);
     qu_unload(index);
 }
