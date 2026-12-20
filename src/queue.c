@@ -66,7 +66,6 @@ IndexNode* scan_dir(char* path) {
             if (node) add_child(root, node);
         } else if (S_ISREG(st.st_mode)) {
             if (is_track(next_path)) {
-                printf("%s ", next_path);
                 IndexNode* node = create_node(next_path, 0);
                 if (node) add_child(root, node);
             }
@@ -95,7 +94,7 @@ void qu_unload(IndexNode* index) {
 }
 
 // IndexNode* qu_load?
-void qu_load(char* path) {
+IndexNode* qu_load(char* path) {
     if (path[0] == '~') {
         char expanded_path[256];
         char* home;
@@ -105,6 +104,6 @@ void qu_load(char* path) {
     }
 
     IndexNode* index = scan_dir(path);
-    qu_unload(index);
+    return index;
 }
 

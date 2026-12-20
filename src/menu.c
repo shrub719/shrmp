@@ -87,6 +87,8 @@ void mn_display() {
 }
 
 void mn_loop() {
+    IndexNode* index = NULL;
+
     int cont = 1;
     char ch;
     while (cont) {
@@ -95,6 +97,12 @@ void mn_loop() {
         if (ch == '/') {
             char search[BUFFER_SIZE];
             int process_search = shr_input((char*)&search, '/');
+
+            if (process_search) {
+                if (!index) continue;
+                IndexNode* child = index->children[0];
+                printf("%s ", child->name);
+            }
         } else if (ch == ':') {
             char command[BUFFER_SIZE];
             int process_command = shr_input((char*)&command, ':');
@@ -106,8 +114,12 @@ void mn_loop() {
                     au_test("./test/shrimp.flac");
                 } else if (command[0] == 'l' && command[1] == ' ') {
                     char path[256];
-                    strcpy(path, command + 2);  // why?
-                    qu_load(path);
+                    strcpy(path, command + 2);  // why? // wait why why what
+                    index = qu_load(path);
+                } else if (strncmp("load ", command, 5) == 0) {
+                    char path[256];
+                    strcpy(path, command + 5);
+                    index = qu_load(path);
                 } else {
                     mvaddch(1, 1, '?');
                     getch();
@@ -124,6 +136,8 @@ void mn_loop() {
             mvaddch(1, 1, ' '); 
         }
     }
+
+    qu_unload(index);
 }
 
 void mn_uninit() {

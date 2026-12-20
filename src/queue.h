@@ -13,5 +13,6 @@ typedef struct {
     size_t ch_max;
 } IndexNode;
 
-void qu_load(char* path);
+void qu_unload(IndexNode* node);
+IndexNode* qu_load(char* path);
 
