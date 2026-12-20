@@ -17,16 +17,16 @@ void scan_dir(char* path) {
             continue;
         }
 
-        char nextPath[256];
-        snprintf(nextPath, 256, "%s/%s", path, name);
+        char next_path[256];
+        snprintf(next_path, 256, "%s/%s", path, name);
 
         struct stat st;
-        lstat(nextPath, &st);
+        lstat(next_path, &st);
         
         if (S_ISDIR(st.st_mode)) {
-            scan_dir(nextPath);
+            scan_dir(next_path);
         } else if (S_ISREG(st.st_mode)) {
-            printf("%s ", nextPath);
+            printf("%s ", next_path);
         }
 
     }
