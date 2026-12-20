@@ -60,7 +60,7 @@ void mn_init() {
     curs_set(0);
 
     start_color();
-    init_color(COLOR_RED, 1000, 100, 100);
+    init_color(COLOR_RED, 1000, 200, 100);
     init_color(COLOR_BLACK, 100, 100, 100);
     init_pair(1, COLOR_RED, COLOR_BLACK);
 
@@ -69,15 +69,18 @@ void mn_init() {
 
 void mn_display() {
     char* title = "ebichahan shrimp (quaver edit)";
-    char* artist = "jamie paige ft. Holly Earl, Rachel Lake";
+    char* artist = "jamie paige";
+    char* album = "peak divide - UNBEATABLE OST";
 
     int artist_x = 19 + strlen(title) - strlen(artist);
     if (artist_x < 0) artist_x = 0;
+    int album_x = 19 + strlen(title) - strlen(album);
+    if (album_x < 0) album_x = 0;
+
     mvprintw(3, 5, "now playing:");
-    attron(A_BOLD);
-    mvaddstr(3, 19, title);
-    attroff(A_BOLD);
+    attron(A_BOLD); mvaddstr(3, 19, title); attroff(A_BOLD);
     mvaddstr(4, artist_x, artist);
+    attron(A_DIM); mvaddstr(6, 19, album); attroff(A_DIM);
 
     refresh();
     // ?!??!
@@ -100,9 +103,9 @@ void mn_loop() {
                 if (strcmp(command, "q") == 0 || strcmp(command, "quit") == 0) {
                     cont = 0;
                 } else if (strcmp(command, "replay") == 0) {
-                    au_test();
+                    au_test("./test/shrimp.flac");
                 } else if (command[0] == 'l' && command[1] == ' ') {
-                    char* path;
+                    char path[256];
                     strcpy(path, command + 2);  // why?
                     qu_load(path);
                 } else {

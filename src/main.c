@@ -6,7 +6,7 @@ int main(int argc, char** argv) {
     mn_display();
 
     au_init();
-    au_test();
+    au_test("./test/shrimp.flac");
 
     mn_loop(); 
 
